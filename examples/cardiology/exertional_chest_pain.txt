@@ -1,0 +1,11 @@
+New patient dictation for Somsak Placeholder, HN DEMO-CARD-0001. He is a 58 year old male with
+chest pain on exertion for three weeks. He describes a central chest tightness that spreads to
+the left arm when he walks uphill or climbs two flights of stairs, lasting about five minutes and
+easing with rest. He gets short of breath on climbing two flights of stairs. He denies
+breathlessness when lying flat. Risk factors are hypertension, type 2 diabetes, high cholesterol,
+and he is a current smoker; his father had a heart attack at 55. He takes metformin 1000 mg twice
+daily and losartan 50 mg once daily. Vitals: blood pressure 148/92, heart rate 84, oxygen
+saturation 97 percent, weight 92 kilograms, height 172 centimetres. EKG today shows sinus rhythm
+with no acute ST changes. Labs: total cholesterol 245, LDL 165, HDL 35, triglycerides 210,
+fasting glucose 136, HbA1c 7.4 percent. Plan: exercise stress test, start atorvastatin and
+aspirin, review with results.

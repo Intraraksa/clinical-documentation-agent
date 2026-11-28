@@ -1,0 +1,27 @@
+{
+  "description": "Low back pain with a bladder red flag, identifiers and neurological symptoms",
+  "transcript": "c02_back_red_flag.txt",
+  "expected": {
+    "patient_name": "Daniel Okafor",
+    "hn": "004512",
+    "age": 67,
+    "sex": "male",
+    "chief_complaint": "midline lower back pain",
+    "duration": "five days",
+    "present_illness": "lower back pain for five days after lifting a heavy box at work",
+    "injury_history": "lifting a heavy box at work",
+    "affected_area": ["lower back"],
+    "affected_side": "midline",
+    "pain_character": "sharp",
+    "pain_radiation": "radiates down the right leg",
+    "pain_score": 7,
+    "aggravating_relieving_factors": "worse when bending forward, better when lying down",
+    "numbness_tingling": "numbness and tingling in the right foot",
+    "bowel_bladder_changes": true,
+    "underlying_diseases": ["hypertension"],
+    "current_medications": ["amlodipine 5 mg daily"],
+    "allergies": ["penicillin"],
+    "occupation_activity": "warehouse worker"
+  },
+  "optional": ["present_illness"]
+}

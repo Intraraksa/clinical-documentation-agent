@@ -1,0 +1,21 @@
+{
+  "description": "The doctor corrects themself: only the corrected values count",
+  "transcript": "c08_self_correction.txt",
+  "expected": {
+    "age": 52,
+    "sex": "male",
+    "chief_complaint": "right elbow pain",
+    "duration": "four weeks",
+    "present_illness": "right elbow pain for four weeks after overdoing tennis",
+    "affected_area": ["elbow"],
+    "affected_side": "right",
+    "pain_score": 4,
+    "injury_history": "started after overdoing it playing tennis",
+    "aggravating_relieving_factors": "playing tennis",
+    "occupation_activity": "plays tennis",
+    "vital_signs.weight": 91,
+    "swelling": false,
+    "allergies": ["aspirin", "sulfa drugs"]
+  },
+  "optional": ["present_illness", "aggravating_relieving_factors", "occupation_activity"]
+}

@@ -1,0 +1,7 @@
+{
+  "age": {"value": 58, "evidence": "58 year old", "unit": "years"},
+  "vital_signs": {
+    "weight": {"value": 82, "evidence": "weight 82 kilograms", "unit": "kg"},
+    "height": {"value": 1.75, "evidence": "height 1.75 metres", "unit": "m"}
+  }
+}

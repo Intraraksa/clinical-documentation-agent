@@ -1,0 +1,225 @@
+{
+  "clinic": "Ophthalmology (Eye) Clinic",
+  "_note": "Normal ranges are general adult reference values for illustration. Each hospital's own reference ranges should be confirmed by clinical staff before production use.",
+  "common_fields": {
+    "patient_name": {
+      "description": "Patient's full name",
+      "type": "string"
+    },
+    "hn": {
+      "description": "Hospital Number (patient ID)",
+      "type": "string"
+    },
+    "age": {
+      "description": "Patient age",
+      "type": "number",
+      "unit": "years"
+    },
+    "sex": {
+      "description": "Patient sex",
+      "type": "string",
+      "allowed_values": [
+        "male",
+        "female",
+        "other"
+      ]
+    },
+    "interview_datetime": {
+      "description": "Date and time of the interview",
+      "type": "datetime"
+    },
+    "chief_complaint": {
+      "description": "Main reason for the visit",
+      "type": "string"
+    },
+    "duration": {
+      "description": "How long the symptoms have been present",
+      "type": "string"
+    },
+    "present_illness": {
+      "description": "History of present illness: onset, character, aggravating and relieving factors",
+      "type": "string"
+    },
+    "underlying_diseases": {
+      "description": "Chronic or underlying conditions",
+      "type": "list"
+    },
+    "current_medications": {
+      "description": "Medications currently taken",
+      "type": "list"
+    },
+    "allergies": {
+      "description": "Drug or food allergies",
+      "type": "list"
+    },
+    "surgical_history": {
+      "description": "Previous surgeries",
+      "type": "list"
+    },
+    "family_history": {
+      "description": "Relevant diseases in the family",
+      "type": "string"
+    },
+    "smoking_alcohol": {
+      "description": "Smoking and alcohol use history",
+      "type": "string"
+    },
+    "vital_signs": {
+      "systolic_bp": {
+        "description": "Systolic blood pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "normal_range": {
+          "min": 90,
+          "max": 120
+        }
+      },
+      "diastolic_bp": {
+        "description": "Diastolic blood pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "normal_range": {
+          "min": 60,
+          "max": 80
+        }
+      },
+      "pulse": {
+        "description": "Heart rate",
+        "type": "number",
+        "unit": "beats/min",
+        "normal_range": {
+          "min": 60,
+          "max": 100
+        }
+      },
+      "temperature": {
+        "description": "Body temperature",
+        "type": "number",
+        "unit": "°C",
+        "normal_range": {
+          "min": 36.5,
+          "max": 37.5
+        }
+      },
+      "respiratory_rate": {
+        "description": "Respiratory rate",
+        "type": "number",
+        "unit": "breaths/min",
+        "normal_range": {
+          "min": 12,
+          "max": 20
+        }
+      },
+      "oxygen_saturation": {
+        "description": "Oxygen saturation (SpO2)",
+        "type": "number",
+        "unit": "%",
+        "normal_range": {
+          "min": 95,
+          "max": 100
+        }
+      },
+      "weight": {
+        "description": "Body weight",
+        "type": "number",
+        "unit": "kg"
+      },
+      "height": {
+        "description": "Height",
+        "type": "number",
+        "unit": "cm"
+      },
+      "bmi": {
+        "description": "Body mass index",
+        "type": "number",
+        "unit": "kg/m²",
+        "normal_range": {
+          "min": 18.5,
+          "max": 24.9
+        }
+      }
+    }
+  },
+  "clinic_fields": {
+    "affected_eye": {
+      "description": "Which eye has symptoms",
+      "type": "string",
+      "allowed_values": [
+        "right",
+        "left",
+        "both"
+      ]
+    },
+    "eye_symptoms": {
+      "description": "Eye symptoms such as blurred vision, eye pain, redness, tearing, discharge, itching, light sensitivity, double vision, floaters, flashes",
+      "type": "list"
+    },
+    "vision_change_onset": {
+      "description": "Whether vision loss was sudden or gradual",
+      "type": "string",
+      "allowed_values": [
+        "sudden",
+        "gradual"
+      ]
+    },
+    "near_far_vision_problem": {
+      "description": "Difficulty seeing near, far, or both",
+      "type": "string",
+      "allowed_values": [
+        "near",
+        "far",
+        "both"
+      ]
+    },
+    "glasses_contact_lens": {
+      "description": "Use of glasses or contact lenses and previous prescription if known",
+      "type": "string"
+    },
+    "eye_trauma_history": {
+      "description": "History of eye injury, chemical exposure, or foreign body",
+      "type": "string"
+    },
+    "eye_surgery_laser_history": {
+      "description": "Previous eye surgery or laser treatment",
+      "type": "string"
+    },
+    "eye_drops_in_use": {
+      "description": "Eye drops currently used",
+      "type": "list"
+    },
+    "related_conditions": {
+      "description": "Related conditions such as diabetes, hypertension, family history of glaucoma",
+      "type": "list"
+    },
+    "visual_acuity_right": {
+      "description": "Visual acuity of the right eye (Snellen)",
+      "type": "string",
+      "unit": "Snellen fraction",
+      "normal_range": "20/20 (6/6)"
+    },
+    "visual_acuity_left": {
+      "description": "Visual acuity of the left eye (Snellen)",
+      "type": "string",
+      "unit": "Snellen fraction",
+      "normal_range": "20/20 (6/6)"
+    },
+    "iop_right": {
+      "description": "Intraocular pressure of the right eye",
+      "type": "number",
+      "unit": "mmHg",
+      "normal_range": {
+        "min": 10,
+        "max": 21
+      }
+    },
+    "iop_left": {
+      "description": "Intraocular pressure of the left eye",
+      "type": "number",
+      "unit": "mmHg",
+      "normal_range": {
+        "min": 10,
+        "max": 21
+      }
+    }
+  }
+}

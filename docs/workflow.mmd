@@ -1,0 +1,97 @@
+%% Clinical Voice Extraction: doctor dictation to structured JSON
+%% Mirrors src/clinvoice (run.py, graph.py and the four stage packages).
+%% Solid lines are the runtime path, dotted lines are inputs and side effects.
+flowchart TD
+    classDef llm fill:#ede7f6,stroke:#5e35b1,color:#1a1a1a
+    classDef code fill:#e3f2fd,stroke:#1565c0,color:#1a1a1a
+    classDef data fill:#f5f5f5,stroke:#616161,color:#1a1a1a
+    classDef ok fill:#e8f5e9,stroke:#2e7d32,color:#1a1a1a
+    classDef warn fill:#fff8e1,stroke:#f9a825,color:#1a1a1a
+    classDef stop fill:#ffebee,stroke:#c62828,color:#1a1a1a
+
+    CLI(["CLI: python -m clinvoice.run<br/>--transcript FILE or --audio FILE"]):::data
+    SCHEMA[/"schemas/CLINIC.json<br/>description, type, unit, allowed_values,<br/>valid_range, normal_range, red_flag"/]:::data
+    ENV[/".env settings<br/>CLINIC, STT_PROVIDER,<br/>LLM_MODEL, ANTHROPIC_API_KEY"/]:::data
+
+    subgraph SETUP["Setup: run.py (fails fast, before any LLM call)"]
+        LOAD["load_settings, load_schema,<br/>build_provider, build_llm"]:::code
+    end
+
+    CLI --> LOAD
+    SCHEMA -.-> LOAD
+    ENV -.-> LOAD
+    LOAD -- "bad schema, missing key or model,<br/>hf_whisper not implemented yet" --> EXIT1(["Exit 1: no file written"]):::stop
+
+    subgraph S1["Stage 1: speech/ (graph node load_input)"]
+        INPUT{"Input type?"}
+        STT["check_audio_file, then STT provider<br/>mock: reads the sidecar .txt"]:::code
+        DEL["Delete audio<br/>(only with --delete-audio,<br/>also when STT fails)"]:::warn
+        READ["read_transcript_file"]:::code
+        CLEAN["preprocess: remove fillers and repeats,<br/>normalize digits and whitespace"]:::code
+        TRANS[/"Transcript: raw, clean, source"/]:::data
+
+        INPUT -- "--audio" --> STT
+        INPUT -- "--transcript" --> READ
+        STT -.-> DEL
+        STT --> CLEAN
+        READ --> CLEAN
+        CLEAN --> TRANS
+    end
+
+    LOAD --> INPUT
+    S1 -- "missing or empty input" --> EXIT1
+
+    subgraph S2["Stage 2: agent/ (graph node extract)"]
+        PROMPT["prompt_builder<br/>system: rules + field list<br/>user: transcript fenced as untrusted data"]:::code
+        MODEL["Claude structured output<br/>sparse list: path, value, evidence, unit<br/>(mentioned fields only)"]:::llm
+        EXPAND["expand_sparse: full schema shape,<br/>unmentioned fields stay null"]:::code
+        VALID{"validate_extraction<br/>type, allowed_values,<br/>unit, valid_range"}:::code
+        RETRY{"Retries left?<br/>(max 2)"}
+        FEEDBACK["Add errors to the conversation"]:::warn
+        EVIDENCE["verify_evidence: quote must be<br/>in the clean transcript, otherwise<br/>value = null + evidence_unverified flag"]:::code
+        GOOD[/"ExtractionResult: status ok"/]:::ok
+        REVIEW[/"ExtractionResult: needs_review<br/>ALL fields null, errors listed"/]:::stop
+
+        PROMPT --> MODEL
+        MODEL -- "response" --> EXPAND
+        MODEL -- "API call raises" --> REVIEW
+        EXPAND --> VALID
+        VALID -- "errors or no structured output" --> RETRY
+        RETRY -- "yes" --> FEEDBACK
+        FEEDBACK --> MODEL
+        RETRY -- "no" --> REVIEW
+        VALID -- "valid" --> EVIDENCE
+        EVIDENCE --> GOOD
+    end
+
+    TRANS --> PROMPT
+    SCHEMA -.-> PROMPT
+    SCHEMA -.-> VALID
+
+    subgraph S3["Stage 3: postprocess/ (no LLM, only when status is ok)"]
+        BMI["compute BMI from weight and height"]:::code
+        RANGE["normal_range checks<br/>sex-specific labs need male or female,<br/>otherwise range_not_checked"]:::code
+        RED["red_flag rules from the schema<br/>(when / at_least)"]:::code
+        BMI --> RANGE --> RED
+    end
+
+    GOOD --> BMI
+    SCHEMA -.-> RANGE
+    SCHEMA -.-> RED
+
+    subgraph S4["Stage 4: output/ (graph node write)"]
+        BUILD["build_output<br/>run_id = hash of schema name,<br/>schema version, clean transcript"]:::code
+        WRITE["atomic write, overwrites same run_id"]:::code
+        BUILD --> WRITE
+    end
+
+    RED --> BUILD
+    REVIEW -- "skips Stage 3" --> BUILD
+    WRITE --> JSON[/"data/output/RUN_ID.json<br/>status, schema, model, source, fields + evidence,<br/>computed, flags, red_flags, errors"/]:::ok
+    JSON --> DONE(["CLI prints the path, exit 0<br/>(for ok and needs_review)<br/>Nothing is sent anywhere"]):::data
+
+    LOG["Logging: PHI redaction filter<br/>patient_name and HN are registered<br/>after extraction"]:::warn
+    GOOD -.-> LOG
+
+    EVAL["evaluation/ (opt-in, calls the API)<br/>golden cases run through the same graph,<br/>code matching + Claude judge, report in data/eval/"]:::llm
+    JSON -. "scored by" .-> EVAL

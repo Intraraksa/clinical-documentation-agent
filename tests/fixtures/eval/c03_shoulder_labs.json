@@ -1,0 +1,31 @@
+{
+  "description": "Female shoulder case with full vital signs and sex-specific labs",
+  "transcript": "c03_shoulder_labs.txt",
+  "expected": {
+    "patient_name": "Helen Park",
+    "age": 62,
+    "sex": "female",
+    "chief_complaint": "right shoulder pain and stiffness",
+    "duration": "two months",
+    "present_illness": "right shoulder pain and stiffness for two months",
+    "affected_area": ["shoulder"],
+    "affected_side": "right",
+    "joint_stiffness": "shoulder stiffness for two months",
+    "range_of_motion_limitation": "limited range of motion, mainly when raising the arm overhead",
+    "aggravating_relieving_factors": "raising the arm overhead",
+    "functional_impact": "cannot hang laundry",
+    "vital_signs.systolic_bp": 138,
+    "vital_signs.diastolic_bp": 86,
+    "vital_signs.pulse": 82,
+    "vital_signs.temperature": 36.8,
+    "vital_signs.respiratory_rate": 16,
+    "vital_signs.oxygen_saturation": 98,
+    "lab_results.uric_acid": 6.5,
+    "lab_results.esr": 25,
+    "lab_results.crp": 4,
+    "lab_results.calcium": 9.2,
+    "underlying_diseases": ["type 2 diabetes"],
+    "current_medications": ["metformin 500 mg twice daily"]
+  },
+  "optional": ["present_illness", "aggravating_relieving_factors"]
+}

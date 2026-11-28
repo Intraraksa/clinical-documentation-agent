@@ -1,0 +1,20 @@
+{
+  "description": "Family conditions must not become the patient's own; a dictated datetime",
+  "transcript": "c10_family_history.txt",
+  "expected": {
+    "interview_datetime": "2026-11-03T10:30:00",
+    "age": 55,
+    "sex": "female",
+    "chief_complaint": "right hip pain",
+    "duration": "three months",
+    "present_illness": "right hip pain for three months",
+    "affected_area": ["hip"],
+    "affected_side": "right",
+    "family_history": "mother had osteoporosis, father had gout",
+    "underlying_diseases": [],
+    "surgical_history": ["appendectomy in 2010"],
+    "smoking_alcohol": "smokes ten cigarettes a day and drinks wine on weekends",
+    "occupation_activity": "primary school teacher"
+  },
+  "optional": ["present_illness"]
+}

@@ -1,0 +1,236 @@
+{
+  "clinic": "Cardiology (Heart) Clinic",
+  "_note": "Normal ranges are general adult reference values for illustration. Each hospital's own reference ranges should be confirmed by clinical staff before production use.",
+  "common_fields": {
+    "patient_name": {
+      "description": "Patient's full name",
+      "type": "string"
+    },
+    "hn": {
+      "description": "Hospital Number (patient ID)",
+      "type": "string"
+    },
+    "age": {
+      "description": "Patient age",
+      "type": "number",
+      "unit": "years"
+    },
+    "sex": {
+      "description": "Patient sex",
+      "type": "string",
+      "allowed_values": [
+        "male",
+        "female",
+        "other"
+      ]
+    },
+    "interview_datetime": {
+      "description": "Date and time of the interview",
+      "type": "datetime"
+    },
+    "chief_complaint": {
+      "description": "Main reason for the visit",
+      "type": "string"
+    },
+    "duration": {
+      "description": "How long the symptoms have been present",
+      "type": "string"
+    },
+    "present_illness": {
+      "description": "History of present illness: onset, character, aggravating and relieving factors",
+      "type": "string"
+    },
+    "underlying_diseases": {
+      "description": "Chronic or underlying conditions",
+      "type": "list"
+    },
+    "current_medications": {
+      "description": "Medications currently taken",
+      "type": "list"
+    },
+    "allergies": {
+      "description": "Drug or food allergies",
+      "type": "list"
+    },
+    "surgical_history": {
+      "description": "Previous surgeries",
+      "type": "list"
+    },
+    "family_history": {
+      "description": "Relevant diseases in the family",
+      "type": "string"
+    },
+    "smoking_alcohol": {
+      "description": "Smoking and alcohol use history",
+      "type": "string"
+    },
+    "vital_signs": {
+      "systolic_bp": {
+        "description": "Systolic blood pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "normal_range": {
+          "min": 90,
+          "max": 120
+        }
+      },
+      "diastolic_bp": {
+        "description": "Diastolic blood pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "normal_range": {
+          "min": 60,
+          "max": 80
+        }
+      },
+      "pulse": {
+        "description": "Heart rate",
+        "type": "number",
+        "unit": "beats/min",
+        "normal_range": {
+          "min": 60,
+          "max": 100
+        }
+      },
+      "temperature": {
+        "description": "Body temperature",
+        "type": "number",
+        "unit": "°C",
+        "normal_range": {
+          "min": 36.5,
+          "max": 37.5
+        }
+      },
+      "respiratory_rate": {
+        "description": "Respiratory rate",
+        "type": "number",
+        "unit": "breaths/min",
+        "normal_range": {
+          "min": 12,
+          "max": 20
+        }
+      },
+      "oxygen_saturation": {
+        "description": "Oxygen saturation (SpO2)",
+        "type": "number",
+        "unit": "%",
+        "normal_range": {
+          "min": 95,
+          "max": 100
+        }
+      },
+      "weight": {
+        "description": "Body weight",
+        "type": "number",
+        "unit": "kg"
+      },
+      "height": {
+        "description": "Height",
+        "type": "number",
+        "unit": "cm"
+      },
+      "bmi": {
+        "description": "Body mass index",
+        "type": "number",
+        "unit": "kg/m²",
+        "normal_range": {
+          "min": 18.5,
+          "max": 24.9
+        }
+      }
+    }
+  },
+  "clinic_fields": {
+    "chest_pain": {
+      "description": "Chest pain: location, character, radiation, duration, at exertion or rest",
+      "type": "string"
+    },
+    "dyspnea": {
+      "description": "Shortness of breath and level of exertion that causes it",
+      "type": "string"
+    },
+    "orthopnea_pnd": {
+      "description": "Breathlessness when lying flat or waking at night short of breath",
+      "type": "boolean"
+    },
+    "palpitations": {
+      "description": "Palpitations or irregular heartbeat",
+      "type": "boolean"
+    },
+    "syncope_dizziness": {
+      "description": "Fainting or near-fainting episodes",
+      "type": "boolean"
+    },
+    "leg_edema": {
+      "description": "Leg or ankle swelling",
+      "type": "boolean"
+    },
+    "cardiac_risk_factors": {
+      "description": "Risk factors such as hypertension, diabetes, high cholesterol, smoking, family history of heart disease",
+      "type": "list"
+    },
+    "previous_cardiac_history": {
+      "description": "Previous heart conditions or procedures such as stent, bypass surgery, pacemaker",
+      "type": "list"
+    },
+    "cardiac_medications": {
+      "description": "Heart medications currently taken, such as anticoagulants or antihypertensives",
+      "type": "list"
+    },
+    "ekg_result": {
+      "description": "Electrocardiogram (EKG) findings if available",
+      "type": "string"
+    },
+    "lab_results": {
+      "total_cholesterol": {
+        "description": "Total cholesterol",
+        "type": "number",
+        "unit": "mg/dL",
+        "normal_range": {
+          "max": 200
+        }
+      },
+      "ldl": {
+        "description": "LDL cholesterol",
+        "type": "number",
+        "unit": "mg/dL",
+        "normal_range": {
+          "max": 100
+        }
+      },
+      "hdl": {
+        "description": "HDL cholesterol",
+        "type": "number",
+        "unit": "mg/dL",
+        "normal_range": {
+          "min": 40
+        }
+      },
+      "triglycerides": {
+        "description": "Triglycerides",
+        "type": "number",
+        "unit": "mg/dL",
+        "normal_range": {
+          "max": 150
+        }
+      },
+      "fasting_glucose": {
+        "description": "Fasting blood glucose",
+        "type": "number",
+        "unit": "mg/dL",
+        "normal_range": {
+          "min": 70,
+          "max": 99
+        }
+      },
+      "hba1c": {
+        "description": "Hemoglobin A1c",
+        "type": "number",
+        "unit": "%",
+        "normal_range": {
+          "max": 5.6
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "description": "Ankle trauma with deformity, severe pain (red flag) and imaging",
+  "transcript": "c06_ankle_trauma.txt",
+  "expected": {
+    "age": 24,
+    "sex": "male",
+    "chief_complaint": "left ankle injury with pain",
+    "duration": "two hours",
+    "present_illness": "twisted left ankle during a match two hours ago",
+    "injury_history": "twisted left ankle during a football match two hours ago",
+    "affected_area": ["ankle"],
+    "affected_side": "left",
+    "swelling": true,
+    "deformity": true,
+    "pain_character": "throbbing",
+    "pain_score": 9,
+    "functional_impact": "cannot bear weight",
+    "walking_aid": "wheelchair",
+    "previous_fractures_surgery": [],
+    "pain_medications": ["ibuprofen 400 mg"],
+    "current_medications": ["ibuprofen 400 mg"],
+    "imaging_results": "X-ray shows a displaced fracture of the lateral malleolus",
+    "occupation_activity": "footballer"
+  },
+  "optional": ["present_illness", "current_medications"]
+}

@@ -1,0 +1,25 @@
+{
+  "description": "Many explicit negatives that must not collapse to null",
+  "transcript": "c05_negatives.txt",
+  "expected": {
+    "age": 45,
+    "sex": "female",
+    "chief_complaint": "neck pain",
+    "duration": "one week",
+    "present_illness": "neck pain for one week",
+    "affected_area": ["neck"],
+    "swelling": false,
+    "deformity": false,
+    "numbness_tingling": "denies numbness, tingling or weakness",
+    "bowel_bladder_changes": false,
+    "allergies": [],
+    "current_medications": [],
+    "pain_medications": [],
+    "surgical_history": [],
+    "previous_fractures_surgery": [],
+    "injury_history": "no recent injury or trauma",
+    "walking_aid": "does not use a walking aid",
+    "smoking_alcohol": "does not smoke or drink alcohol"
+  },
+  "optional": ["present_illness", "pain_medications"]
+}

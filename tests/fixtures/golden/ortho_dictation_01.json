@@ -1,0 +1,251 @@
+{
+  "run_id": "a19ab85565c89af2",
+  "status": "ok",
+  "schema_name": "orthopedics",
+  "schema_version": "948321f65664",
+  "model": "test-model",
+  "source": "transcript_file",
+  "fields": {
+    "patient_name": {
+      "value": null,
+      "evidence": null
+    },
+    "hn": {
+      "value": null,
+      "evidence": null
+    },
+    "age": {
+      "value": 58,
+      "evidence": "58 year old",
+      "unit": "years"
+    },
+    "sex": {
+      "value": "male",
+      "evidence": "58 year old male"
+    },
+    "interview_datetime": {
+      "value": null,
+      "evidence": null
+    },
+    "chief_complaint": {
+      "value": "left knee pain",
+      "evidence": "left knee pain for three weeks"
+    },
+    "duration": {
+      "value": "three weeks",
+      "evidence": "for three weeks"
+    },
+    "present_illness": {
+      "value": null,
+      "evidence": null
+    },
+    "underlying_diseases": {
+      "value": null,
+      "evidence": null
+    },
+    "current_medications": {
+      "value": [
+        "paracetamol 500 mg"
+      ],
+      "evidence": "paracetamol 500 mg as needed"
+    },
+    "allergies": {
+      "value": [],
+      "evidence": "no known drug allergies"
+    },
+    "surgical_history": {
+      "value": null,
+      "evidence": null
+    },
+    "family_history": {
+      "value": null,
+      "evidence": null
+    },
+    "smoking_alcohol": {
+      "value": null,
+      "evidence": null
+    },
+    "affected_area": {
+      "value": [
+        "knee"
+      ],
+      "evidence": "left knee pain"
+    },
+    "affected_side": {
+      "value": "left",
+      "evidence": "left knee pain"
+    },
+    "pain_score": {
+      "value": 6,
+      "evidence": "6 out of 10",
+      "unit": "score (0-10)"
+    },
+    "pain_character": {
+      "value": null,
+      "evidence": null
+    },
+    "pain_radiation": {
+      "value": null,
+      "evidence": null
+    },
+    "aggravating_relieving_factors": {
+      "value": null,
+      "evidence": null
+    },
+    "injury_history": {
+      "value": null,
+      "evidence": null
+    },
+    "swelling": {
+      "value": true,
+      "evidence": "mild swelling"
+    },
+    "deformity": {
+      "value": null,
+      "evidence": null
+    },
+    "joint_stiffness": {
+      "value": null,
+      "evidence": null
+    },
+    "range_of_motion_limitation": {
+      "value": null,
+      "evidence": null
+    },
+    "numbness_tingling": {
+      "value": null,
+      "evidence": null
+    },
+    "bowel_bladder_changes": {
+      "value": false,
+      "evidence": "denies bowel or bladder changes"
+    },
+    "functional_impact": {
+      "value": null,
+      "evidence": null
+    },
+    "walking_aid": {
+      "value": null,
+      "evidence": null
+    },
+    "previous_fractures_surgery": {
+      "value": null,
+      "evidence": null
+    },
+    "related_conditions": {
+      "value": null,
+      "evidence": null
+    },
+    "pain_medications": {
+      "value": null,
+      "evidence": null
+    },
+    "occupation_activity": {
+      "value": null,
+      "evidence": null
+    },
+    "imaging_results": {
+      "value": null,
+      "evidence": null
+    },
+    "vital_signs": {
+      "systolic_bp": {
+        "value": 120,
+        "evidence": "blood pressure 120/80",
+        "unit": "mmHg"
+      },
+      "diastolic_bp": {
+        "value": 80,
+        "evidence": "blood pressure 120/80",
+        "unit": "mmHg"
+      },
+      "pulse": {
+        "value": 76,
+        "evidence": "heart rate 76",
+        "unit": "beats/min"
+      },
+      "temperature": {
+        "value": null,
+        "evidence": null,
+        "unit": null
+      },
+      "respiratory_rate": {
+        "value": null,
+        "evidence": null,
+        "unit": null
+      },
+      "oxygen_saturation": {
+        "value": null,
+        "evidence": null,
+        "unit": null
+      },
+      "weight": {
+        "value": 82,
+        "evidence": "weight 82 kilograms",
+        "unit": "kg"
+      },
+      "height": {
+        "value": 175,
+        "evidence": "height 1.75 metres",
+        "unit": "cm"
+      },
+      "bmi": {
+        "value": null,
+        "evidence": null,
+        "unit": null
+      }
+    },
+    "lab_results": {
+      "uric_acid": {
+        "value": null,
+        "evidence": null,
+        "unit": null
+      },
+      "esr": {
+        "value": null,
+        "evidence": null,
+        "unit": null
+      },
+      "crp": {
+        "value": null,
+        "evidence": null,
+        "unit": null
+      },
+      "vitamin_d": {
+        "value": null,
+        "evidence": null,
+        "unit": null
+      },
+      "calcium": {
+        "value": null,
+        "evidence": null,
+        "unit": null
+      },
+      "bone_density_t_score": {
+        "value": null,
+        "evidence": null,
+        "unit": null
+      }
+    }
+  },
+  "computed": {
+    "vital_signs.bmi": {
+      "value": 26.8,
+      "unit": "kg/m²",
+      "inputs": [
+        "vital_signs.weight",
+        "vital_signs.height"
+      ]
+    }
+  },
+  "flags": [
+    {
+      "field": "vital_signs.bmi",
+      "kind": "out_of_range",
+      "message": "vital_signs.bmi 26.8 kg/m² is above the normal range",
+      "value": 26.8
+    }
+  ],
+  "red_flags": [],
+  "errors": []
+}

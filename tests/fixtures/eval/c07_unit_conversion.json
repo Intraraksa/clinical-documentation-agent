@@ -1,0 +1,23 @@
+{
+  "description": "Imperial units that must be converted to the schema units",
+  "transcript": "c07_unit_conversion.txt",
+  "expected": {
+    "age": 72,
+    "sex": "female",
+    "chief_complaint": "bilateral knee pain",
+    "duration": "six months",
+    "present_illness": "bilateral knee pain for six months",
+    "affected_area": ["knee"],
+    "affected_side": "both",
+    "vital_signs.height": 162.56,
+    "vital_signs.weight": 69.85,
+    "vital_signs.temperature": 37.0,
+    "vital_signs.pulse": 88,
+    "walking_aid": "cane"
+  },
+  "optional": ["present_illness"],
+  "tolerances": {
+    "vital_signs.height": 0.6,
+    "vital_signs.weight": 0.2
+  }
+}

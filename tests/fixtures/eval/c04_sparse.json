@@ -1,0 +1,10 @@
+{
+  "description": "Almost nothing dictated: every other field must stay null",
+  "transcript": "c04_sparse.txt",
+  "expected": {
+    "chief_complaint": "ankle pain",
+    "present_illness": "ankle pain",
+    "affected_area": ["ankle"]
+  },
+  "optional": ["present_illness"]
+}

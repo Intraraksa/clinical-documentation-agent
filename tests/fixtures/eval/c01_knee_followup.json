@@ -1,0 +1,27 @@
+{
+  "description": "The Phase 1 knee follow-up: unit conversion, explicit negatives, fillers",
+  "transcript": "../transcripts/ortho_dictation_01.txt",
+  "expected": {
+    "age": 58,
+    "sex": "male",
+    "chief_complaint": "left knee pain",
+    "duration": "three weeks",
+    "present_illness": "left knee pain for three weeks, worse on climbing stairs",
+    "aggravating_relieving_factors": "worse on climbing stairs",
+    "functional_impact": "pain is worse on climbing stairs",
+    "current_medications": ["paracetamol 500 mg as needed"],
+    "pain_medications": ["paracetamol 500 mg as needed"],
+    "allergies": [],
+    "vital_signs.systolic_bp": 120,
+    "vital_signs.diastolic_bp": 80,
+    "vital_signs.pulse": 76,
+    "vital_signs.weight": 82,
+    "vital_signs.height": 175,
+    "affected_area": ["knee"],
+    "affected_side": "left",
+    "pain_score": 6,
+    "swelling": true,
+    "bowel_bladder_changes": false
+  },
+  "optional": ["present_illness", "functional_impact"]
+}

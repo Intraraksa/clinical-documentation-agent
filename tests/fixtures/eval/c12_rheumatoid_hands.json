@@ -1,0 +1,28 @@
+{
+  "description": "Rheumatoid hands: stiffness, negative T-score, dictated BMI, old joint replacement",
+  "transcript": "c12_rheumatoid_hands.txt",
+  "expected": {
+    "age": 60,
+    "sex": "female",
+    "chief_complaint": "aching pain in both hands",
+    "duration": "one year",
+    "present_illness": "aching pain in both hands for one year with morning stiffness",
+    "affected_area": ["hands"],
+    "affected_side": "both",
+    "pain_character": "aching",
+    "joint_stiffness": "morning stiffness lasting about 45 minutes",
+    "functional_impact": "difficulty buttoning clothes",
+    "related_conditions": ["rheumatoid arthritis", "osteoporosis"],
+    "underlying_diseases": ["rheumatoid arthritis", "osteoporosis"],
+    "current_medications": ["methotrexate 15 mg weekly", "folic acid", "naproxen"],
+    "pain_medications": ["naproxen"],
+    "surgical_history": ["total right knee replacement in 2019"],
+    "previous_fractures_surgery": ["total right knee replacement in 2019"],
+    "lab_results.vitamin_d": 18,
+    "lab_results.bone_density_t_score": -2.7,
+    "vital_signs.height": 158,
+    "vital_signs.weight": 50,
+    "vital_signs.bmi": 20
+  },
+  "optional": ["present_illness", "underlying_diseases"]
+}

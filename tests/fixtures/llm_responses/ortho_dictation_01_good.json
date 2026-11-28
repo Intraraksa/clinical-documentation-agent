@@ -1,0 +1,20 @@
+{
+  "age": {"value": 58, "evidence": "58 year old", "unit": "years"},
+  "sex": {"value": "male", "evidence": "58 year old male"},
+  "chief_complaint": {"value": "left knee pain", "evidence": "left knee pain for three weeks"},
+  "duration": {"value": "three weeks", "evidence": "for three weeks"},
+  "current_medications": {"value": ["paracetamol 500 mg"], "evidence": "paracetamol 500 mg as needed"},
+  "allergies": {"value": [], "evidence": "no known drug allergies"},
+  "vital_signs": {
+    "systolic_bp": {"value": 120, "evidence": "blood pressure 120/80", "unit": "mmHg"},
+    "diastolic_bp": {"value": 80, "evidence": "blood pressure 120/80", "unit": "mmHg"},
+    "pulse": {"value": 76, "evidence": "heart rate 76", "unit": "beats/min"},
+    "weight": {"value": 82, "evidence": "weight 82 kilograms", "unit": "kg"},
+    "height": {"value": 175, "evidence": "height 1.75 metres", "unit": "cm"}
+  },
+  "affected_area": {"value": ["knee"], "evidence": "left knee pain"},
+  "affected_side": {"value": "left", "evidence": "left knee pain"},
+  "pain_score": {"value": 6, "evidence": "6 out of 10", "unit": "score (0-10)"},
+  "swelling": {"value": true, "evidence": "mild swelling"},
+  "bowel_bladder_changes": {"value": false, "evidence": "denies bowel or bladder changes"}
+}

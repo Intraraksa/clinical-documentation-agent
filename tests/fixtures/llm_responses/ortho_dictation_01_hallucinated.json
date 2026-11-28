@@ -1,0 +1,15 @@
+{
+  "age": {"value": 58, "evidence": "58 year old", "unit": "years"},
+  "sex": {"value": "male", "evidence": "58 year old male"},
+  "allergies": {"value": [], "evidence": "no known drug allergies"},
+  "vital_signs": {
+    "weight": {"value": 82, "evidence": "weight 82 kilograms", "unit": "kg"},
+    "height": {"value": 175, "evidence": "height 1.75 metres", "unit": "cm"}
+  },
+  "swelling": {"value": true, "evidence": "mild swelling"},
+  "bowel_bladder_changes": {"value": true, "evidence": "reports bowel changes"},
+  "smoking_alcohol": {"value": "smoker", "evidence": null},
+  "lab_results": {
+    "uric_acid": {"value": 7.5, "evidence": "uric acid 7.5", "unit": "mg/dL"}
+  }
+}

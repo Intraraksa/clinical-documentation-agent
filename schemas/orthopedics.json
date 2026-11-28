@@ -1,0 +1,309 @@
+{
+  "clinic": "Orthopedics (Bone and Joint) Clinic",
+  "_note": "Normal ranges are general adult reference values for illustration. Each hospital's own reference ranges should be confirmed by clinical staff before production use.",
+  "common_fields": {
+    "patient_name": {
+      "description": "Patient's full name",
+      "type": "string"
+    },
+    "hn": {
+      "description": "Hospital Number (patient ID)",
+      "type": "string"
+    },
+    "age": {
+      "description": "Patient age",
+      "type": "number",
+      "unit": "years"
+    },
+    "sex": {
+      "description": "Patient sex",
+      "type": "string",
+      "allowed_values": [
+        "male",
+        "female",
+        "other"
+      ]
+    },
+    "interview_datetime": {
+      "description": "Date and time of the interview",
+      "type": "datetime"
+    },
+    "chief_complaint": {
+      "description": "Main reason for the visit",
+      "type": "string"
+    },
+    "duration": {
+      "description": "How long the symptoms have been present",
+      "type": "string"
+    },
+    "present_illness": {
+      "description": "History of present illness: onset, character, aggravating and relieving factors",
+      "type": "string"
+    },
+    "underlying_diseases": {
+      "description": "Chronic or underlying conditions",
+      "type": "list"
+    },
+    "current_medications": {
+      "description": "Medications currently taken",
+      "type": "list"
+    },
+    "allergies": {
+      "description": "Drug or food allergies",
+      "type": "list"
+    },
+    "surgical_history": {
+      "description": "Previous surgeries",
+      "type": "list"
+    },
+    "family_history": {
+      "description": "Relevant diseases in the family",
+      "type": "string"
+    },
+    "smoking_alcohol": {
+      "description": "Smoking and alcohol use history",
+      "type": "string"
+    },
+    "vital_signs": {
+      "systolic_bp": {
+        "description": "Systolic blood pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "normal_range": {
+          "min": 90,
+          "max": 120
+        }
+      },
+      "diastolic_bp": {
+        "description": "Diastolic blood pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "normal_range": {
+          "min": 60,
+          "max": 80
+        }
+      },
+      "pulse": {
+        "description": "Heart rate",
+        "type": "number",
+        "unit": "beats/min",
+        "normal_range": {
+          "min": 60,
+          "max": 100
+        }
+      },
+      "temperature": {
+        "description": "Body temperature",
+        "type": "number",
+        "unit": "°C",
+        "normal_range": {
+          "min": 36.5,
+          "max": 37.5
+        }
+      },
+      "respiratory_rate": {
+        "description": "Respiratory rate",
+        "type": "number",
+        "unit": "breaths/min",
+        "normal_range": {
+          "min": 12,
+          "max": 20
+        }
+      },
+      "oxygen_saturation": {
+        "description": "Oxygen saturation (SpO2)",
+        "type": "number",
+        "unit": "%",
+        "normal_range": {
+          "min": 95,
+          "max": 100
+        }
+      },
+      "weight": {
+        "description": "Body weight",
+        "type": "number",
+        "unit": "kg"
+      },
+      "height": {
+        "description": "Height",
+        "type": "number",
+        "unit": "cm"
+      },
+      "bmi": {
+        "description": "Body mass index",
+        "type": "number",
+        "unit": "kg/m²",
+        "normal_range": {
+          "min": 18.5,
+          "max": 24.9
+        }
+      }
+    }
+  },
+  "clinic_fields": {
+    "affected_area": {
+      "description": "Body part with symptoms, e.g. neck, shoulder, back, hip, knee, ankle, wrist",
+      "type": "list"
+    },
+    "affected_side": {
+      "description": "Side affected",
+      "type": "string",
+      "allowed_values": [
+        "right",
+        "left",
+        "both",
+        "midline"
+      ]
+    },
+    "pain_score": {
+      "description": "Pain intensity on numeric rating scale",
+      "type": "number",
+      "unit": "score (0-10)",
+      "valid_range": {
+        "min": 0,
+        "max": 10
+      },
+      "red_flag": {
+        "at_least": 8,
+        "message": "Severe pain (score 8 or higher). Threshold is provisional and pending clinician confirmation."
+      }
+    },
+    "pain_character": {
+      "description": "Pain character such as sharp, dull, aching, burning, radiating",
+      "type": "string"
+    },
+    "pain_radiation": {
+      "description": "Whether pain spreads to another area, e.g. down the leg or arm",
+      "type": "string"
+    },
+    "aggravating_relieving_factors": {
+      "description": "Movements, positions or activities that worsen or relieve symptoms",
+      "type": "string"
+    },
+    "injury_history": {
+      "description": "Recent injury or trauma: fall, sports injury, accident, and mechanism of injury",
+      "type": "string"
+    },
+    "swelling": {
+      "description": "Swelling at the affected area",
+      "type": "boolean"
+    },
+    "deformity": {
+      "description": "Visible deformity of a bone or joint",
+      "type": "boolean"
+    },
+    "joint_stiffness": {
+      "description": "Joint stiffness and duration, e.g. morning stiffness",
+      "type": "string",
+      "unit": "minutes"
+    },
+    "range_of_motion_limitation": {
+      "description": "Limited movement of the affected joint",
+      "type": "string"
+    },
+    "numbness_tingling": {
+      "description": "Numbness, tingling or weakness in arms or legs",
+      "type": "string"
+    },
+    "bowel_bladder_changes": {
+      "description": "New problems controlling bowel or bladder (red flag for spine problems)",
+      "type": "boolean",
+      "red_flag": {
+        "when": true,
+        "message": "Bowel or bladder changes reported: spine red flag, needs urgent clinician attention"
+      }
+    },
+    "functional_impact": {
+      "description": "Effect on daily activities such as walking, climbing stairs, working",
+      "type": "string"
+    },
+    "walking_aid": {
+      "description": "Use of cane, walker, wheelchair or brace",
+      "type": "string"
+    },
+    "previous_fractures_surgery": {
+      "description": "Previous fractures, orthopedic surgery, implants or joint replacement",
+      "type": "list"
+    },
+    "related_conditions": {
+      "description": "Related conditions such as osteoporosis, gout, rheumatoid arthritis, osteoarthritis",
+      "type": "list"
+    },
+    "pain_medications": {
+      "description": "Pain or anti-inflammatory medications currently used",
+      "type": "list"
+    },
+    "occupation_activity": {
+      "description": "Occupation and physical activity level, including heavy lifting or sports",
+      "type": "string"
+    },
+    "imaging_results": {
+      "description": "X-ray, MRI or CT findings if available",
+      "type": "string"
+    },
+    "lab_results": {
+      "uric_acid": {
+        "description": "Serum uric acid",
+        "type": "number",
+        "unit": "mg/dL",
+        "normal_range": {
+          "male": {
+            "min": 3.4,
+            "max": 7.0
+          },
+          "female": {
+            "min": 2.4,
+            "max": 6.0
+          }
+        }
+      },
+      "esr": {
+        "description": "Erythrocyte sedimentation rate (inflammation marker)",
+        "type": "number",
+        "unit": "mm/hr",
+        "normal_range": {
+          "male": {
+            "max": 15
+          },
+          "female": {
+            "max": 20
+          }
+        }
+      },
+      "crp": {
+        "description": "C-reactive protein (inflammation marker)",
+        "type": "number",
+        "unit": "mg/L",
+        "normal_range": {
+          "max": 10
+        }
+      },
+      "vitamin_d": {
+        "description": "25-hydroxy vitamin D",
+        "type": "number",
+        "unit": "ng/mL",
+        "normal_range": {
+          "min": 30,
+          "max": 100
+        }
+      },
+      "calcium": {
+        "description": "Serum calcium",
+        "type": "number",
+        "unit": "mg/dL",
+        "normal_range": {
+          "min": 8.5,
+          "max": 10.5
+        }
+      },
+      "bone_density_t_score": {
+        "description": "Bone mineral density T-score (DEXA)",
+        "type": "number",
+        "unit": "T-score",
+        "normal_range": {
+          "min": -1.0
+        }
+      }
+    }
+  }
+}

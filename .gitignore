@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.pyright/
+.mypy_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# PHI / working data (transcripts, review diffs, audit logs, audio)
+data/*
+!data/.gitkeep
+*.wav
+*.mp3
+*.m4a
+*.flac
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

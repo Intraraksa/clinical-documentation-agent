@@ -51,6 +51,7 @@ uv run ruff check . && uv run ruff format .
 uv run pyright
 uv run python -m clinvoice.run --schema schemas/orthopedics.json --transcript path/to/transcript.txt
 uv run python -m clinvoice.run --schema schemas/orthopedics.json --audio path/to/dictation.wav
+uv sync --extra ui && uv run python -m clinvoice.ui   # local web UI on 127.0.0.1:7860; run-and-view only
 ```
 
 ## Directory layout
@@ -74,7 +75,10 @@ src/clinvoice/
   models.py            # shared pydantic types (evidence, flags, run metadata)
   graph.py             # LangGraph orchestration wiring the 4 stages (STT -> extract/validate -> postprocess -> write JSON)
   run.py               # CLI entry point
+  ui/                  # not a stage: Gradio web UI (handlers.py = Gradio-free wiring + view helpers; app.py = Blocks).
+                       #   Run-and-view only, not a review UI; calls graph.run_pipeline only. Binds 127.0.0.1, never share=True.
 schemas/             # one JSON file per clinic (orthopedics.json is the first)
+examples/            # synthetic example dictations per clinic for the UI (examples/<clinic>/*.txt); not the eval set
 tests/               # mirror src layout (tests/speech, tests/agent, ...) plus golden, e2e; fixtures in tests/fixtures/ (English dictation transcripts + ground-truth JSON)
 data/                # working transcripts and data/output/*.json (gitignored)
 ```

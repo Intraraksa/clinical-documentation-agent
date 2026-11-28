@@ -32,6 +32,7 @@ The pipeline is a LangGraph graph in [src/clinvoice/graph.py](src/clinvoice/grap
 - LLM: Anthropic Claude only, through `langchain-anthropic` (`init_chat_model` plus structured output)
 - Orchestration: LangGraph
 - STT: pluggable provider. `mock` is the default. `hf_whisper` is planned (see [Status](#status))
+- Web UI (optional): Gradio, local only
 - Tooling: pytest, ruff, pyright
 
 ## Setup
@@ -75,6 +76,25 @@ The CLI prints the path of the written JSON. Useful flags:
 - `--schema` overrides the schema chosen by `CLINIC`.
 
 With `STT_PROVIDER=mock`, `--audio foo.wav` reads the transcript from a sidecar file `foo.txt` next to it.
+
+### Web UI
+
+A local Gradio page runs the same pipeline from the browser. It is **run and view only**: you cannot edit results there, and it is not a review UI.
+
+```bash
+uv sync --extra ui               # installs Gradio (the default install does not)
+uv run python -m clinvoice.ui    # or: uv run clinvoice-ui [--port 7860] [--examples-dir examples]
+```
+
+Then open http://127.0.0.1:7860.
+
+- Pick a clinic, load one of the synthetic example dictations (or paste your own), and click **Run**. The page shows a red-flag banner at the top, the status, the fields with their evidence quotes, computed values such as BMI, the flags, the full JSON, and a download link. The file is also written to `<DATA_DIR>/output/` as with the CLI.
+- Runs need `ANTHROPIC_API_KEY` and `LLM_MODEL`. Each run calls the Claude API and costs money. If either is missing, the page still opens, shows a "Setup needed" warning, and every run fails with a clear message.
+- Pasted text is written to a temporary file for the run, and that file is deleted right after.
+- The server binds to `127.0.0.1` only, never creates a share link, has Gradio analytics turned off, and cleans Gradio's file cache every few minutes.
+- **Audio is limited.** The Audio tab works with the mock STT provider only when a sidecar `.txt` sits next to the audio file, which browser uploads and recordings do not have. Live speech-to-text needs `STT_PROVIDER=hf_whisper` (Phase 6, not started). "Delete the audio after speech-to-text" is on by default.
+
+Example dictations live in `examples/<clinic>/*.txt`. They are synthetic (fake names and HNs) and separate from the eval set in `tests/fixtures/eval/`. To add examples for a new clinic, create `examples/<clinic>/` with `.txt` files. No code change is needed.
 
 ### Output
 
@@ -122,10 +142,12 @@ src/clinvoice/
   postprocess/   Stage 3: BMI, range checks, red flags (no LLM)
   output/        Stage 4: JSON writer (no push)
   evaluation/    Phase 5 eval harness (its judge is the only LLM use outside agent/)
+  ui/            local Gradio web UI (run and view only; optional `ui` extra)
   graph.py       LangGraph wiring of the four stages
   run.py         CLI entry point
   config.py      settings from environment and .env
 schemas/         one JSON file per clinic
+examples/        synthetic example dictations for the web UI, one folder per clinic
 tests/           mirrors src/, plus golden, e2e and eval fixtures
 docs/            workflow diagram
 data/            working transcripts and outputs (gitignored)
